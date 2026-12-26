@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#e2cfaf" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="轻账本" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>轻账本 - 每日记账与多账户资产</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- 主滚动内容区 -->
+    <main class="app-main" id="appMain"></main>
+
+    <!-- 底部原生风格导航栏 -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="主导航">
+      <button type="button" class="nav-item active" data-tab="bills">
+        <span class="nav-icon" data-icon="list"></span>
+        <span class="nav-label">明细</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="accounts">
+        <span class="nav-icon" data-icon="wallet"></span>
+        <span class="nav-label">资产</span>
+      </button>
+      <div class="nav-fab-slot">
+        <button type="button" class="nav-fab" id="fabAddBtn" aria-label="记一笔" title="记一笔">
+          <span class="fab-plus">+</span>
+        </button>
+      </div>
+      <button type="button" class="nav-item" data-tab="stats">
+        <span class="nav-icon" data-icon="chart"></span>
+        <span class="nav-label">统计</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="settings">
+        <span class="nav-icon" data-icon="settings"></span>
+        <span class="nav-label">我的</span>
+      </button>
+    </nav>
+
+    <!-- 通用底部抽屉弹窗容器 -->
+    <div class="sheet-backdrop hidden" id="sheetBackdrop" role="dialog" aria-modal="true">
+      <div class="sheet-panel" id="sheetPanel"></div>
+    </div>
+
+    <!-- 轻提示 Toast -->
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- 隐藏的文件选择框（用于导入 JSON 备份） -->
+    <input type="file" id="backupFileInput" accept=".json,application/json" hidden />
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
