@@ -9,7 +9,12 @@ function escapeCsvCell(val) {
   return s;
 }
 
-function triggerDownload(blob, filename) {
+function triggerTextDownload(textContent, mimeType, filename) {
+  if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === 'function') {
+    window.AndroidBridge.saveFile(filename, textContent, mimeType);
+    return;
+  }
+  const blob = new Blob([textContent], { type: mimeType });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -55,8 +60,7 @@ export function exportTransactionsCSV(transactions, scopeLabel = '全部') {
 
   // Add UTF-8 BOM so Microsoft Excel / WPS opens Chinese text cleanly
   const csvContent = '\uFEFF' + rows.join('\r\n');
-  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-  triggerDownload(blob, `轻账本账单_${scopeLabel}_${formatDateISO()}.csv`);
+  triggerTextDownload(csvContent, 'text/csv;charset=utf-8;', `轻账本账单_${scopeLabel}_${formatDateISO()}.csv`);
   return sorted.length;
 }
 
@@ -66,10 +70,8 @@ export function exportBackupJSON() {
     exportedAt: new Date().toISOString(),
     data: store.state
   };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], {
-    type: 'application/json;charset=utf-8;'
-  });
-  triggerDownload(blob, `轻账本备份_${formatDateISO()}.json`);
+  const jsonText = JSON.stringify(payload, null, 2);
+  triggerTextDownload(jsonText, 'application/json;charset=utf-8;', `轻账本备份_${formatDateISO()}.json`);
 }
 
 export async function parseBackupFile(file) {

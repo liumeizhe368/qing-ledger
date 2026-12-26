@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+*.apk
+android/.gradle/
+android/app/build/
+android/app/src/main/assets/
