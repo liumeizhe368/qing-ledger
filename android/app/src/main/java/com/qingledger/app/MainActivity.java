@@ -103,7 +103,7 @@ public class MainActivity extends AppCompatActivity {
         webView.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
         webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html");
 
-        getOnBackPressedDispatcher().addOnBackPressedCallback(this, new OnBackPressedCallback(true) {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
                 webView.evaluateJavascript(
